@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cgjkn77m5anx4"]
+
+[ext_resource type="Script" uid="uid://bi81vaeme3iqf" path="res://addons/shader_warmer/loading_screen/shader_loading_screen.gd" id="1_fjxbn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ph8so"]
+bg_color = Color(0.2159017, 0.21590173, 0.21590161, 1)
+
+[node name="ShaderLoadingScreen" type="Control" unique_id=53697171]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fjxbn")
+
+[node name="Panel" type="Panel" parent="." unique_id=1113755562]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ph8so")
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel" unique_id=1386252586]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/CenterContainer" unique_id=1584674793]
+process_mode = 3
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/CenterContainer/VBoxContainer" unique_id=1344514924]
+process_mode = 3
+layout_mode = 2
+text = "We're doing shader things behind the scene"
+
+[node name="ProgressBar" type="ProgressBar" parent="Panel/CenterContainer/VBoxContainer" unique_id=280486777]
+unique_name_in_owner = true
+process_mode = 3
+custom_minimum_size = Vector2(750, 20)
+layout_mode = 2
+max_value = 1.0

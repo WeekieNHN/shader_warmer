@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ShaderList" format=3 uid="uid://c8ybfb5u4hdkq"]
+
+[ext_resource type="Script" uid="uid://cdfquobhmv15i" path="res://addons/shader_warmer/shader_list.gd" id="1_4sm0a"]
+
+[resource]
+script = ExtResource("1_4sm0a")
+metadata/_custom_type_script = "uid://cdfquobhmv15i"

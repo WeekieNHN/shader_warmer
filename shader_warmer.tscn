@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://w4xh1n52glrj"]
+
+[ext_resource type="Script" uid="uid://bpwvawas8ln8m" path="res://addons/shader_warmer/shader_warmer.gd" id="1_ph8so"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ph8so"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_38mel"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_q401h"]
+
+[node name="ShaderWarmer" type="Node" unique_id=119552461]
+process_mode = 3
+script = ExtResource("1_ph8so")
+
+[node name="Spatial" type="MeshInstance3D" parent="." unique_id=407685198]
+process_mode = 3
+mesh = SubResource("BoxMesh_ph8so")
+
+[node name="Particles" type="GPUParticles3D" parent="." unique_id=1031011711]
+process_material = SubResource("ParticleProcessMaterial_38mel")
+draw_pass_1 = SubResource("QuadMesh_q401h")
+
+[node name="Control" type="TextureRect" parent="." unique_id=206042923]
+process_mode = 3
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LoadingScreenParent" type="CanvasLayer" parent="." unique_id=2098474209]
+process_mode = 3
+layer = 2
