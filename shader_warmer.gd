@@ -26,7 +26,7 @@ func _ready() -> void:
 	if ProjectSettings.get_setting("addons/shader_warmer/loading_screen_path") == null:
 		print("ShaderWarmer: No loading screen specified in project settings. Bad Idea.")
 	else:
-		shader_loading_screen_scene = load(ProjectSettings.get_setting("addons/shader_warmer/loading_screen_path")) as PackedScene
+		shader_loading_screen_scene = load(ProjectSettings.get_setting("addons/shader_warmer/loading_screen_path")) as PackedScene 
 	# Let the loading UI draw at least one frame first so the screen isn't blank
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -37,10 +37,11 @@ func start_warmer() -> void:
 	# Emit signal to tell other things to pause
 	warmup_started.emit()
 	# Create loading screen
-	if shader_loading_screen:
+	if shader_loading_screen_scene:
 		shader_loading_screen = shader_loading_screen_scene.instantiate()
 		loading_screen_parent.add_child(shader_loading_screen)
 		shader_loading_screen.show()
+	else: print("oop")
 	# Pause the tree and show the loading screen
 	get_tree().paused = true
 	# Run the shader warmer
